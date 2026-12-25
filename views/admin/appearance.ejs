@@ -28,8 +28,14 @@
 
   <h2><%= at('Logo') %></h2>
 
-  <label class="check"><input type="checkbox" name="logoShowName" value="1" <%= s.logoShowName === '1' ? 'checked' : '' %>> <%= at('Hiện tên site bên cạnh logo') %></label>
+  <label><%= at('Kiểu hiển thị logo') %>
+    <select name="logoMode">
+      <option value="both" <%= s.logoMode === 'both' ? 'selected' : '' %>><%= at('Logo và tên site') %></option>
+      <option value="logo" <%= s.logoMode === 'logo' ? 'selected' : '' %>><%= at('Chỉ logo') %></option>
+      <option value="text" <%= s.logoMode === 'text' ? 'selected' : '' %>><%= at('Chỉ tên site') %></option>
+    </select></label>
   <label><%= at('Chiều cao logo (px, 20–120)') %><input type="number" name="logoHeight" min="20" max="120" value="<%= s.logoHeight %>"></label>
+  <label><%= at('Chiều rộng tối đa của logo (px, 100–600)') %><input type="number" name="logoWidth" min="100" max="600" value="<%= s.logoWidth %>"></label>
 
   <h2><%= at('Màu chủ đạo') %></h2>
   <div class="swatches">

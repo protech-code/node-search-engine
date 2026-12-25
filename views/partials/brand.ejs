@@ -1,4 +1,4 @@
 <a class="logo-link" href="/">
-  <% if (ui.logoUrl) { %><img class="logo-img" src="<%= ui.logoUrl %>" alt="<%= site.siteName %>"><% } %>
-  <% if (!ui.logoUrl || ui.showName) { %><span class="logo-name"><%= site.siteName %></span><% } %>
+  <% if (ui.logoUrl && ui.logoMode !== 'text') { %><img class="logo-img" src="<%= ui.logoUrl %>" alt="<%= site.siteName %>"><% } %>
+  <% if (ui.showName) { %><span class="logo-name"><%= site.siteName %></span><% } %>
 </a>

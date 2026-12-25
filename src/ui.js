@@ -33,7 +33,7 @@ export function buildUi(s, req, lang, overrides = {}) {
 
   const logoV = digits(s.logoV), faviconV = digits(s.faviconV), bgV = digits(s.bgV);
   const overlay = (clamp(s.bgOverlay, 0, 80, 35) / 100).toFixed(2);
-  let css = `:root{--brand:${base};--brand-ink:${ink(base)};--logo-h:${clamp(s.logoHeight, 20, 120, 40)}px;--overlay:${overlay}}`
+  let css = `:root{--brand:${base};--brand-ink:${ink(base)};--logo-h:${clamp(s.logoHeight, 20, 120, 40)}px;--logo-w:${clamp(s.logoWidth, 100, 600, 240)}px;--overlay:${overlay}}`
     + `@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--brand:${dark};--brand-ink:${ink(dark)}}}`
     + `:root[data-theme="dark"]{--brand:${dark};--brand-ink:${ink(dark)}}`;
 
@@ -47,10 +47,14 @@ export function buildUi(s, req, lang, overrides = {}) {
     + `<text x="32" y="45" font-size="38" font-family="Arial,sans-serif" font-weight="700" text-anchor="middle" fill="${ink(base)}">${safeLetter}</text></svg>`;
 
   const en = lang === 'en' && String(s.siteDescriptionEn || '').trim();
+  const logoMode = ['both', 'logo', 'text'].includes(s.logoMode)
+    ? s.logoMode
+    : (logoV ? (s.logoShowName === '1' ? 'both' : 'logo') : 'text');
   return {
     css, dataTheme, bgClass, canToggle, themeColor: base,
     langSwitch: s.langSwitch === '1',
-    showName: s.logoShowName === '1',
+    showName: logoMode === 'both' || logoMode === 'text',
+    logoMode,
     logoUrl: logoV ? `/brand/logo?v=${logoV}` : '',
     faviconHref: faviconV ? `/brand/favicon?v=${faviconV}` : 'data:image/svg+xml,' + encodeURIComponent(svg),
     ogImage: s.ogImage || '',

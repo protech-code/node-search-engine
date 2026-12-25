@@ -735,7 +735,7 @@ th {
 .logo-img {
   height: calc(var(--logo-h) * 1.8);
   width: auto;
-  max-width: 100%;
+  max-width: min(100%, var(--logo-w));
   object-fit: contain;
 }
 .logo.small .logo-img,

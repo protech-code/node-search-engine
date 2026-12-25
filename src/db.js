@@ -135,7 +135,7 @@ const DEFAULTS = {
   ogImage: '',
   siteDescriptionEn: '',
   themePreset: 'blue', themeColor: '', themeMode: 'auto', themeToggle: '1',
-  logoV: '', logoShowName: '1', logoHeight: '40', faviconV: '',
+  logoV: '', logoShowName: '1', logoMode: 'both', logoHeight: '40', logoWidth: '240', faviconV: '',
   bgMode: 'none', bgGradient: 'aurora', bgV: '', bgOverlay: '35',
   defaultLang: 'vi', langSwitch: '1',
 };
