@@ -128,6 +128,9 @@ const DEFAULTS = {
   siteName: 'MySearch',
   siteDescription: 'Công cụ tìm kiếm nhanh, gọn và riêng tư.',
   siteCredit: '',
+  footerEnabled: '1',
+  footerHtml: '',
+  footerCode: '',
   titleTemplate: '%s – MySearch',
   ogImage: '',
   siteDescriptionEn: '',
@@ -151,7 +154,7 @@ export async function saveSettings(obj) {
     if (k in obj) {
       await query(
         'INSERT INTO settings ("key", "value") VALUES ($1, $2) ON CONFLICT ("key") DO UPDATE SET "value" = EXCLUDED."value"',
-        [k, String(obj[k]).slice(0, 500)],
+        [k, String(obj[k]).slice(0, k === 'footerCode' ? 10000 : k === 'footerHtml' ? 5000 : 500)],
       );
     }
   }

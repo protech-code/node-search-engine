@@ -31,7 +31,8 @@ app.locals.fmt = d => (d ? new Date(d).toISOString().slice(0, 16).replace('T', '
 
 const CF = 'https://challenges.cloudflare.com'; // Cloudflare Turnstile
 app.use(helmet({ contentSecurityPolicy: { directives: {
-  'script-src': ["'self'", CF], 'frame-src': [CF], 'connect-src': ["'self'", CF],
+  'script-src': ["'self'", "'unsafe-inline'", 'https:', CF], 'style-src': ["'self'", "'unsafe-inline'", 'https:'],
+  'frame-src': [CF, 'https:'], 'connect-src': ["'self'", 'https:', CF],
   'img-src': ["'self'", 'data:', 'https:'],
 } } }));
 app.use(express.urlencoded({ extended: false }));

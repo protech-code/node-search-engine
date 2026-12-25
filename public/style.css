@@ -204,6 +204,9 @@ footer {
   color: var(--muted);
   font-size: 0.875rem;
 }
+.footer-custom {
+  margin-top: 8px;
+}
 .topbar {
   display: flex;
   align-items: center;

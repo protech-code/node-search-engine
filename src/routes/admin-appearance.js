@@ -42,6 +42,9 @@ r.post('/appearance', async (req, res) => {
     langSwitch: b.langSwitch ? '1' : '',
     siteDescriptionEn: String(b.siteDescriptionEn || '').slice(0, 300),
     siteCredit: String(b.siteCredit || '').trim().slice(0, 200),
+    footerEnabled: b.footerEnabled ? '1' : '',
+    footerHtml: String(b.footerHtml || '').slice(0, 5000),
+    footerCode: String(b.footerCode || '').slice(0, 10000),
   });
   setFlash(req, 'ok', 'Đã lưu giao diện');
   back(res);

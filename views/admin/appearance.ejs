@@ -77,6 +77,15 @@
     <input type="text" name="siteCredit" maxlength="200" value="<%= s.siteCredit %>" placeholder="<%= at('Ví dụ: Nội dung thuộc về ...') %>"></label>
   <p class="muted"><%= at('Credit tùy chỉnh ở chân trang (tối đa 200 ký tự)') %></p>
 
+  <h2><%= at('Chân trang') %></h2>
+  <label class="check"><input type="checkbox" name="footerEnabled" value="1" <%= s.footerEnabled === '1' ? 'checked' : '' %>> <%= at('Hiện chân trang') %></label>
+  <label><%= at('Nội dung HTML tùy chỉnh (hiện dưới credit, tối đa 5.000 ký tự)') %>
+    <textarea name="footerHtml" rows="5" maxlength="5000" placeholder="<%= at('Ví dụ: <a href=&quot;/privacy&quot;>Chính sách bảo mật</a>') %>"><%= s.footerHtml %></textarea></label>
+  <p class="muted"><%= at('Chỉ quản trị viên tin cậy mới được thêm HTML. Nội dung sẽ được chèn trực tiếp vào chân trang.') %></p>
+  <label><%= at('Mã nhúng ở chân trang (HTML/JavaScript, tối đa 10.000 ký tự)') %>
+    <textarea name="footerCode" rows="7" maxlength="10000" placeholder="<%= at('Ví dụ: &lt;script src=&quot;https://example.com/widget.js&quot; async&gt;&lt;/script&gt;') %>"><%= s.footerCode %></textarea></label>
+  <p class="muted"><%= at('Mã này được chèn trước thẻ đóng body của mọi trang công khai. Chỉ thêm mã từ nguồn bạn tin cậy.') %></p>
+
   <button><%= at('Lưu giao diện') %></button>
 </form>
 </section></body></html>
